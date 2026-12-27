@@ -21,7 +21,7 @@ is `/arenas/<slug>`; the owner runs it in the app at `/app/arena/<id>`.
 - `upload_arena_image` — a one-time link and a `curl` command for an image from
   the user's machine (below).
 - `list_arena_reports`, `get_arena_report` — read the reports (an owner sees all
-  of them, others the listed ones and their own, pending ones included).
+  of them, others the public ones, pending ones included, and their own).
 - `upload_arena_report_file`, `submit_arena_report`, `update_arena_report` —
   send a progress report as the user, and change it while it is pending
   ([Submitting a report](#submitting-a-report)).
@@ -172,8 +172,8 @@ and the owner is emailed.
    submit's reply, check `list_arena_reports` before submitting again.
 
 **Then.** In an arena under review (`review_mode` `"review"`, the default) the
-report is **pending**: only the user and the owner see it, until the owner
-accepts it. While it is pending, `update_arena_report` changes any field
+report is **pending**: public, marked as not yet reviewed, until the owner
+reviews it. While it is pending, `update_arena_report` changes any field
 (`values`, when given, replace all of them), replaces the writeup
 (`replace_writeup_file`), adds attachments (`add_attachment_files`, tokens
 from new uploads) and removes them (`remove_attachment_names`); these names

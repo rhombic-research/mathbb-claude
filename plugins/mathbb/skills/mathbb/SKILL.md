@@ -1,6 +1,6 @@
 ---
 name: mathbb
-description: How to work in MathBB notebooks through the MathBB tools — the page markdown dialect (math, theorem blocks, labels and cross-references, collapsible content, page builds, galleries, columns, Lean), figures, 3D models and widgets, Research Arenas, and how to show the user a result. Use whenever you read, write or organize MathBB notebooks, create or edit a Research Arena, or submit a progress report to one.
+description: How to work in MathBB notebooks through the MathBB tools — the page markdown dialect (math, theorem blocks, labels and cross-references, collapsible content, page builds, galleries, columns, Lean), LaTeX and Lean files and how to compile and check them, figures, 3D models and widgets, Research Arenas, wikis, and how to show the user a result. Use whenever you read, write or organize MathBB notebooks, create or edit a Research Arena, submit a progress report to one, or read or edit a MathBB wiki.
 ---
 
 # Working in MathBB
@@ -36,8 +36,9 @@ the user, with exactly their permissions.
   download or add a file; to just read a text file, `read_resource_text` is
   enough.
 - **What you can't do here**: delete a notebook, share one (public links,
-  collaborators, course shares), delete an arena, review, withdraw or delete
-  arena reports, or change the account. Those are done in the
+  collaborators, course shares), choose who can open a wiki or delete one,
+  delete an arena, review, withdraw or delete arena reports, or change the
+  account. Those are done in the
   browser — tell the user rather than working around it. On a notebook the user
   can only view, tools that change it are refused. GitHub backup tools work only
   on notebooks the user owns.
@@ -48,6 +49,10 @@ the user, with exactly their permissions.
 
 - [widgets.md](widgets.md) — before writing or changing a widget (`create_widget`).
 - [computing.md](computing.md) — before running code (`execute_code`).
+- [lean.md](lean.md) — before working on a Lean file (a page of kind `lean`) or
+  checking a proof (`lean_check`).
+- [latex.md](latex.md) — before working on a LaTeX file (a page of kind `tex`),
+  compiling (`compile_latex`) or fixing the manuscript.
 - [files-and-folders.md](files-and-folders.md) — text files and organizing
   pages and resources into folders.
 - [github.md](github.md) — before using the GitHub backup tools.
@@ -57,6 +62,9 @@ the user, with exactly their permissions.
 - [blogs.md](blogs.md) — before creating, changing or publishing the user's blog
   or its posts (`get_blog`, `create_blog_post`, `publish_blog_post`), or
   importing posts from another blog.
+- [wikis.md](wikis.md) — before reading, editing or discussing a page of a wiki
+  (`list_wikis`, `edit_wiki_page`, `add_talk_topic`): others write there too,
+  and your changes are labelled as made by the user's AI agent.
 
 ## Page syntax
 
@@ -105,7 +113,8 @@ the user, with exactly their permissions.
   reference renders as a red (??). A page link must match a real page title
   exactly; check the notebook snapshot's page list before writing one.
 - LEAN FORMALIZATION: a theorem-like div takes lean="file.lean", naming a .lean
-  resource — ::: {.theorem lean="gauss_statement.lean"} — and the block
+  resource (or, when there is none, a Lean page of that title) —
+  ::: {.theorem lean="gauss_statement.lean"} — and the block
   then shows a "Lean" button that swaps the written text for the file. Put the
   STATEMENT file (body `sorry`, verdict `incomplete` — correct and unremarkable)
   on the theorem block and the PROOF file (verdict `proved`) on the proof block,
@@ -118,6 +127,23 @@ the user, with exactly their permissions.
   `sorry` apologetics out of the file and off the page: at most one /-- … -/ line,
   for a modelling trap a reader could miss (ℕ division truncating, a coercion, a
   log base).
+- CODE: show Python or Lean code in a code block that names its language, with
+  an optional title:
+  ``` {.python title="Newton's method"}
+  def newton(f, df, x): return x - f(x) / df(x)
+  ```
+  (or {.lean title="..."}; plain ```python and ```lean work too). It is only
+  displayed, with syntax colours: nothing runs or checks it. To attach a
+  formalization to a theorem or proof, use lean="file.lean" as above instead.
+- Do NOT use \begin{align}, \begin{align*}, \begin{gather}, \begin{multline},
+  or similar multi-line environments. For multi-line display math, use
+  $$...$$ with \\ line breaks inside, and use \begin{aligned}...\end{aligned}
+  within $$...$$ for alignment. (Multi-line displays cannot be numbered.)
+- Math delimiters are ignored inside code fences and inline code spans, so
+  show literal math syntax as code when explaining it.
+- Use standard LaTeX commands supported by KaTeX.
+- Use **bold** and *italic* for text formatting.
+
 - COLLAPSIBLE CONTENT: `\collapsehere` in a list item or a theorem-like fenced
   div marks where a fold begins — the reader can then collapse everything after
   the marker, leaving the words before it visible, and expand it again with a
@@ -212,14 +238,8 @@ the user, with exactly their permissions.
   .multicol cannot be used inside a .column — both still render in the live
   preview but degrade to ordinary flowed content in the compiled PDF, so avoid
   them. Do NOT use column divs in chat replies — only in pages.
-- Do NOT use \begin{align}, \begin{align*}, \begin{gather}, \begin{multline},
-  or similar multi-line environments. For multi-line display math, use
-  $$...$$ with \\ line breaks inside, and use \begin{aligned}...\end{aligned}
-  within $$...$$ for alignment. (Multi-line displays cannot be numbered.)
-- Math delimiters are ignored inside code fences and inline code spans, so
-  show literal math syntax as code when explaining it.
-- Use standard LaTeX commands supported by KaTeX.
-- Use **bold** and *italic* for text formatting.
+
+- PAGE KINDS: every page has a kind, fixed when it is created. `markdown` (the default) is a page as described above. `tex` is a file of the notebook's LaTeX project (.tex, .bib, .sty or .cls) and `lean` a Lean 4 source file (.lean): plain text, read and edited with the same page tools, shown to the user in a code editor beside its compiled PDF or its Lean check — none of the markdown syntax above applies to them. A tex or lean page's title is its file name, extension included (main.tex, refs.bib, CauchySchwarz.lean), unique within its folder; a Lean file name must be a Lean identifier. Create one with create_page (title, content) and kind "tex" or "lean". get_notebook and list_pages mark these pages with their kind and last result. Before working on one, read the latex or lean guide.
 
 ## Figures, 3D models, SVGs and widgets
 

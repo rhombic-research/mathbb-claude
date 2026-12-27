@@ -1,11 +1,11 @@
 # MathBB for Claude Code
 
 Connect [MathBB](https://mathbb.app) to Claude Code and work on your notebooks,
-blog and Research Arenas from there, on your own Claude plan. Claude can write
-and edit math-rich pages, render figures and 3D models, build interactive
+blog, wikis and Research Arenas from there, on your own Claude plan. Claude can
+write and edit math-rich pages, render figures and 3D models, build interactive
 widgets, run code and check Lean proofs in MathBB's sandboxes, organize your
-notebooks, write and publish blog posts, create and edit Research Arenas, and
-submit progress reports.
+notebooks, write and publish blog posts, read, edit and discuss wiki pages,
+create and edit Research Arenas, and submit progress reports.
 
 ## Connect
 
@@ -51,6 +51,11 @@ it for you to check. You open it for reports when you're ready.
 Or report progress: *"Submit my new upper bound to the de Bruijn–Newman arena,
 with paper.pdf from this folder as the writeup"*.
 
+Or work in a wiki with others: *"In our Sendov wiki, fix the induction step on
+the Lemma 2 page, and answer Ada's question on its Talk page"*. Every change
+Claude makes there is recorded in the page's history under your name, marked
+as made by Claude Code, and its Talk messages are signed the same way.
+
 It can also move files both ways: *"download the figures from my Sendov notebook
 into this folder"*, or *"add ~/Desktop/diagram.png to the notebook and put it on
 the second page"*.
@@ -61,8 +66,8 @@ Claude Code asks before each MathBB tool call. Allow them for good with
 ## Your data and the connection
 
 The connection has exactly your MathBB permissions. A notebook you can only
-view stays view-only. It can't delete notebooks, arenas or your blog, share
-notebooks, moderate comments, review, withdraw or delete arena reports, or
-change your account. It lasts
-until it goes unused for 30 days. Revoke it any time in MathBB under
+view stays view-only. It can't delete notebooks, arenas, wikis or your blog,
+share notebooks, choose who can open a wiki, moderate comments, review,
+withdraw or delete arena reports, or change your account. It lasts until it
+goes unused for 30 days. Revoke it any time in MathBB under
 **Settings → Security → Connected apps**.

@@ -18,7 +18,8 @@ blog's `notebook_id`, which `get_blog` gives.
 - `create_blog`: start the blog (title, address `slug`, tagline). It starts
   **not published**.
 - `update_blog`: its settings (title, slug, tagline, description, author_name,
-  listed, comments_enabled, comment_moderation, posts_per_page, feed_enabled).
+  banner_image, listed, comments_enabled, comment_moderation, posts_per_page,
+  feed_enabled).
 - `set_blog_published`: publish the blog, or take it offline again. Only when
   the user asks: a published blog is public.
 - `create_blog_post`: a new **draft** with its title, full text and settings.
@@ -51,8 +52,11 @@ blog's `notebook_id`, which `get_blog` gives.
 
 Upload with `upload_resource` on the blog's `notebook_id`, then put the
 filename the upload reports in the post: `![A caption](filename)`. An image is
-public only once a live post (or the blog's description) uses it. A post's
-`cover_image` is a filename from the same media.
+public only once a live post (or the blog's description or banner) uses it. A
+post's `cover_image` and the blog's `banner_image` (across the top of the front
+page, shown 4:1 and cropped; about 1600×400 pixels suits it) are filenames from
+the same media. They are also the image of the post's and the blog's link
+previews on X and elsewhere: the cover, else the banner.
 
 ## Post addresses and links between posts
 
